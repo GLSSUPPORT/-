@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMSUNG LIONS - 선수단 프로필</title>
+    <link class="stylesheet" href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-container" onclick="location.href='index.html'">
+                <img src="삼성라이온.svg" alt="SAMSUNG LIONS Logo" class="main-logo-svg">
+                <div class="logo-text">SAMSUNG LIONS</div>
+            </div>
+            <nav>
+                <ul class="gnb">
+                    <li class="main-menu-item">
+                        <a href="history.html">ABOUT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">구단 역사</a></li>
+                            <li><a href="stadium.html">경기장 안내</a></li>
+                            <li><a href="identity.html">아이덴티티</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="coaching.html">TEAM</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="coaching.html">코칭스태프</a></li>
+                            <li><a href="roster.html">선수단 프로필</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="schedule.html">MATCH</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="schedule.html">시즌 일정</a></li>
+                            <li><a href="scoreboard.html">스코어보드</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="news.html">FAN</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="news.html">뉴스 피드</a></li>
+                            <li><a href="community.html">Q&A 게시판</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <a href="#none" class="join-btn">JOIN CLUB</a>
+        </div>
+    </header>
+
+    <div class="premium-ticker-zone">
+        <div class="ticker-badge">LIVE NEWS</div>
+        <div class="ticker-window">
+            <div class="ticker-track">
+                <span>🔥 [경기결과] 5.17 KIA전 라이온즈 파크를 가득 채운 푸른 함성의 물결!</span>
+                <span>⚡ [공지] 2026시즌 대구 삼성 라이온즈 파크 주말 홈경기 예매 안내</span>
+                <span>🎁 [이벤트] WIN OR WOW 슬로건 리뉴얼 기념 직관 인증 이벤트</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="team-section" id="team" style="margin-top: 126px;">
+        <div class="section-container">
+            <h2 class="section-title">TEAM LIONS</h2>
+            <p class="section-subtitle">2026시즌 투지 넘치는 사자 군단을 소개합니다.</p>
+
+            <div class="team-subsection" id="team-roster">
+                <h3 class="subsection-title">🦁 선수단 프로필 (ACTIVE ROSTER)</h3>
+
+                <div class="roster-filter-wrapper">
+                    <button class="filter-toggle-btn active" id="filter-pitcher"
+                        onclick="switchRoster('pitchers')">PITCHERS (투수)</button>
+                    <button class="filter-toggle-btn" id="filter-batter" onclick="switchRoster('batters')">BATTERS
+                        (타자)</button>
+                </div>
+
+                <div class="roster-grid" id="roster-pitchers">
+
+                    <div class="roster-card" data-player="won">
+                        <div class="player-num">18</div>
+                        <div class="player-image-placeholder">
+                            <img src="원태인.webp" alt="원태인 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">PITCHER / ACE</span>
+                            <h3>원태인</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>승리</span><strong>6</strong></div>
+                                <div class="stat-box"><span>ERA</span><strong>2.84</strong></div>
+                                <div class="stat-box"><span>탈삼진</span><strong>48</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roster-card" data-player="oh">
+                        <div class="player-num">21</div>
+                        <div class="player-image-placeholder">
+                            <img src="오승환.webp" alt="오승환 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">PITCHER / CLOSER</span>
+                            <h3>오승환</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>세이브</span><strong>10</strong></div>
+                                <div class="stat-box"><span>ERA</span><strong>1.95</strong></div>
+                                <div class="stat-box"><span>출장수</span><strong>18</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roster-card" data-player="connor">
+                        <div class="player-num">52</div>
+                        <div class="player-image-placeholder">
+                            <img src="코너.webp" alt="코너 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">PITCHER / STARTER</span>
+                            <h3>코너</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>승리</span><strong>4</strong></div>
+                                <div class="stat-box"><span>ERA</span><strong>3.12</strong></div>
+                                <div class="stat-box"><span>탈삼진</span><strong>52</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="roster-grid" id="roster-batters" style="display: none;">
+
+                    <div class="roster-card" data-player="koo">
+                        <div class="player-num">34</div>
+                        <div class="player-image-placeholder">
+                            <img src="구자욱.webp" alt="구자욱 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">OUTFIELDER / CAPTAIN</span>
+                            <h3>구자욱</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>타율</span><strong>0.324</strong></div>
+                                <div class="stat-box"><span>홈런</span><strong>12</strong></div>
+                                <div class="stat-box"><span>OPS</span><strong>0.942</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roster-card" data-player="kim">
+                        <div class="player-num">30</div>
+                        <div class="player-image-placeholder">
+                            <img src="김영웅.webp" alt="김영웅 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">INFIELDER / FUTURE</span>
+                            <h3>김영웅</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>타율</span><strong>0.288</strong></div>
+                                <div class="stat-box"><span>홈런</span><strong>14</strong></div>
+                                <div class="stat-box"><span>OPS</span><strong>0.885</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roster-card" data-player="park">
+                        <div class="player-num">59</div>
+                        <div class="player-image-placeholder">
+                            <img src="박병호.webp" alt="박병호 선수 프로필" class="coach-img">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-position">1ST BASEMAN / SLUGGER</span>
+                            <h3>박병호</h3>
+                            <div class="player-stats">
+                                <div class="stat-box"><span>타율</span><strong>0.262</strong></div>
+                                <div class="stat-box"><span>홈런</span><strong>9</strong></div>
+                                <div class="stat-box"><span>OPS</span><strong>0.825</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="section-container">
+            <div class="footer-flex">
+                <div class="footer-brand">
+                    <div class="footer-logo">SAMSUNG LIONS</div>
+                    <p>푸른 피의 사자들이 써 내려갈 위대한 기록, 팬들과 함께 전율하는 푸른 물결의 동반자입니다.</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="history.html">구단 소개</a></li>
+                        <li><a href="roster.html">선수 프로필</a></li>
+                        <li><a href="schedule.html">경기 일정</a></li>
+                        <li><a href="community.html">팬 커뮤니티</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SAMSUNG LIONS. All Rights Reserved. 본 페이지는 포트폴리오 데모 페이지로 기획되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. TEAM Roster 스위칭 탭 제어
+        function switchRoster(group) {
+            const btnPitcher = document.getElementById('filter-pitcher');
+            const btnBatter = document.getElementById('filter-batter');
+            const gridPitchers = document.getElementById('roster-pitchers');
+            const gridBatters = document.getElementById('roster-batters');
+
+            if (group === 'pitchers') {
+                btnPitcher.classList.add('active');
+                btnBatter.classList.remove('active');
+                gridPitchers.style.display = 'grid';
+                gridBatters.style.display = 'none';
+            } else {
+                btnPitcher.classList.remove('active');
+                btnBatter.classList.add('active');
+                gridPitchers.style.display = 'none';
+                gridBatters.style.display = 'grid';
+            }
+        }
+
+        // 2. 선수 프로필 카드 3D 마이크로 틸트 효과
+        function enable3DTilt() {
+            const cards = document.querySelectorAll('.roster-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const xc = rect.width / 2;
+                    const yc = rect.height / 2;
+                    const dx = (x - xc) / xc;
+                    const dy = (y - yc) / yc;
+
+                    const rotateX = dy * -10;
+                    const rotateY = dx * 10;
+
+                    card.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+                });
+            });
+        }
+
+        enable3DTilt();
+    </script>
+    <script src="interactive.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMSUNG LIONS - 스코어보드</title>
+    <link class="stylesheet" href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- [헤더 / GNB] -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container" onclick="location.href='index.html'">
+                <img src="삼성라이온.svg" alt="SAMSUNG LIONS Logo" class="main-logo-svg">
+                <div class="logo-text">SAMSUNG LIONS</div>
+            </div>
+            <nav>
+                <ul class="gnb">
+                    <li class="main-menu-item">
+                        <a href="history.html">ABOUT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">구단 역사</a></li>
+                            <li><a href="stadium.html">경기장 안내</a></li>
+                            <li><a href="identity.html">아이덴티티</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="coaching.html">TEAM</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="coaching.html">코칭스태프</a></li>
+                            <li><a href="roster.html">선수단 프로필</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="schedule.html">MATCH</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="schedule.html">시즌 일정</a></li>
+                            <li><a href="scoreboard.html">스코어보드</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="news.html">FAN</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="news.html">뉴스 피드</a></li>
+                            <li><a href="community.html">Q&A 게시판</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <a href="#none" class="join-btn">JOIN CLUB</a>
+        </div>
+    </header>
+
+    <!-- [뉴스 티커 존] -->
+    <div class="premium-ticker-zone">
+        <div class="ticker-badge">LIVE NEWS</div>
+        <div class="ticker-window">
+            <div class="ticker-track">
+                <span>🔥 [경기결과] 5.17 KIA전 라이온즈 파크를 가득 채운 푸른 함성의 물결!</span>
+                <span>⚡ [공지] 2026시즌 대구 삼성 라이온즈 파크 주말 홈경기 예매 안내</span>
+                <span>🎁 [이벤트] WIN OR WOW 슬로건 리뉴얼 기념 직관 인증 이벤트</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- [MATCH: 스코어보드] -->
+    <section class="match-section" id="match" style="margin-top: 126px;">
+        <div class="section-container">
+            <h2 class="section-title">MATCH CENTER</h2>
+            <p class="section-subtitle">삼성 라이온즈의 실시간 경기 정보와 승부 예측 현황을 송출합니다.</p>
+
+            <div class="match-subsection" id="match-scoreboard">
+                <h3 class="subsection-title">🔥 실시간 경기 정보 (SCOREBOARD)</h3>
+                <div class="match-grid">
+                    <!-- 최근 경기 카드 -->
+                    <div class="match-card live-result">
+                        <span class="match-status live">RECENT MATCH</span>
+                        <div class="score-display">
+                            <div class="team home">
+                                <span class="team-name">SAMSUNG</span>
+                                <span class="team-score win">8</span>
+                            </div>
+                            <div class="vs-divider text-neon">VS</div>
+                            <div class="team away">
+                                <span class="team-score">3</span>
+                                <span class="team-name">KIA</span>
+                            </div>
+                        </div>
+                        <div class="match-meta">5.17 대구 라이온즈 파크 | 승리투수: 원태인 (6승)</div>
+                    </div>
+                    
+                    <!-- 다음 경기 카드 (승부 예측 위젯 연동) -->
+                    <div class="match-card">
+                        <span class="match-status">UPCOMING MATCH</span>
+                        <div class="score-display">
+                            <div class="team home">
+                                <span class="team-name">SAMSUNG</span>
+                            </div>
+                            <div class="vs-divider text-neon">D-1</div>
+                            <div class="team away">
+                                <span class="team-name">LG</span>
+                            </div>
+                        </div>
+                        <div class="match-meta">5.29 18:30 잠실 야구장 | 선발투수: 코너</div>
+                        
+                        <!-- 승부예측 영역 -->
+                        <div class="predictor-zone">
+                            <div class="predictor-title">⚡ 다음 경기 승리 예측</div>
+                            <div class="predict-buttons" id="predict-buttons-group">
+                                <button class="predict-btn home-win" onclick="votePredict('home')">SAMSUNG 승리</button>
+                                <button class="predict-btn away-win" onclick="votePredict('away')">LG 승리</button>
+                            </div>
+                            <div class="predict-result" id="predict-result-group" style="display: none;">
+                                <div class="result-stats">
+                                    <span class="result-percent home-percent">SAMSUNG 78%</span>
+                                    <span class="result-percent away-percent">LG 22%</span>
+                                </div>
+                                <div class="result-bar-container">
+                                    <div class="result-bar-fill home-bar" style="width: 0%;"></div>
+                                    <div class="result-bar-fill away-bar" style="width: 0%;"></div>
+                                </div>
+                                <div class="predict-success-msg">✨ 예측 투표 완료!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [푸터] -->
+    <footer>
+        <div class="section-container">
+            <div class="footer-flex">
+                <div class="footer-brand">
+                    <div class="footer-logo">SAMSUNG LIONS</div>
+                    <p>푸른 피의 사자들이 써 내려갈 위대한 기록, 팬들과 함께 전율하는 푸른 물결의 동반자입니다.</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="history.html">구단 소개</a></li>
+                        <li><a href="roster.html">선수 프로필</a></li>
+                        <li><a href="schedule.html">경기 일정</a></li>
+                        <li><a href="community.html">팬 커뮤니티</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SAMSUNG LIONS. All Rights Reserved. 본 페이지는 포트폴리오 데모 페이지로 기획되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- [상호작용 제어 통합 스크립트] -->
+    <script>
+        // 1. 승부 예측 기능 제어
+        function initPredictor() {
+            const voted = localStorage.getItem('samsung_vs_lg_predict');
+            if (voted) {
+                showPredictResult(voted);
+            }
+        }
+
+        function votePredict(team) {
+            localStorage.setItem('samsung_vs_lg_predict', team);
+            showPredictResult(team);
+        }
+
+        function showPredictResult(selectedTeam) {
+            const btnGroup = document.getElementById('predict-buttons-group');
+            const resultGroup = document.getElementById('predict-result-group');
+            
+            let homeVotes = 78;
+            let awayVotes = 22;
+            
+            if (selectedTeam === 'home') {
+                homeVotes += 1;
+            } else {
+                awayVotes += 1;
+            }
+            
+            const total = homeVotes + awayVotes;
+            const homePercent = Math.round((homeVotes / total) * 100);
+            const awayPercent = 100 - homePercent;
+            
+            btnGroup.style.display = 'none';
+            resultGroup.style.display = 'block';
+            
+            const homePercentEl = resultGroup.querySelector('.home-percent');
+            const awayPercentEl = resultGroup.querySelector('.away-percent');
+            const homeBarEl = resultGroup.querySelector('.home-bar');
+            const awayBarEl = resultGroup.querySelector('.away-bar');
+            
+            homePercentEl.textContent = `SAMSUNG ${homePercent}%`;
+            awayPercentEl.textContent = `LG ${awayPercent}%`;
+            
+            setTimeout(() => {
+                homeBarEl.style.width = homePercent + '%';
+                awayBarEl.style.width = awayPercent + '%';
+            }, 50);
+
+            const successEl = resultGroup.querySelector('.predict-success-msg');
+            const votedText = selectedTeam === 'home' ? 'SAMSUNG 승리' : 'LG 승리';
+            successEl.textContent = `✨ 예측 투표 완료! (선택: ${votedText})`;
+        }
+
+        initPredictor();
+    </script>
+    <script src="interactive.js"></script>
+</body>
+</html>

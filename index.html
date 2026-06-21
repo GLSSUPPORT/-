@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMSUNG LIONS - 프리미엄 디지털 스타디움</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- [헤더 / GNB] -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container" onclick="location.href='index.html'">
+                <img src="삼성라이온.svg" alt="SAMSUNG LIONS Logo" class="main-logo-svg">
+                <div class="logo-text">SAMSUNG LIONS</div>
+            </div>
+            <nav>
+                <ul class="gnb">
+                    <li class="main-menu-item">
+                        <a href="history.html">ABOUT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">구단 역사</a></li>
+                            <li><a href="stadium.html">경기장 안내</a></li>
+                            <li><a href="identity.html">아이덴티티</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="coaching.html">TEAM</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="coaching.html">코칭스태프</a></li>
+                            <li><a href="roster.html">선수단 프로필</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="schedule.html">MATCH</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="schedule.html">시즌 일정</a></li>
+                            <li><a href="scoreboard.html">스코어보드</a></li>
+                        </ul>
+                    </li>
+                    <li class="main-menu-item">
+                        <a href="news.html">FAN</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="news.html">뉴스 피드</a></li>
+                            <li><a href="community.html">Q&A 게시판</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <a href="#none" class="join-btn">JOIN CLUB</a>
+        </div>
+    </header>
+
+    <!-- [뉴스 티커 존] -->
+    <div class="premium-ticker-zone">
+        <div class="ticker-badge">LIVE NEWS</div>
+        <div class="ticker-window">
+            <div class="ticker-track">
+                <span>🔥 [경기결과] 5.17 KIA전 라이온즈 파크를 가득 채운 푸른 함성의 물결!</span>
+                <span>⚡ [공지] 2026시즌 대구 삼성 라이온즈 파크 주말 홈경기 예매 안내</span>
+                <span>🎁 [이벤트] WIN OR WOW 슬로건 리뉴얼 기념 직관 인증 이벤트</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- [히어로 섹션] -->
+    <main class="hero-section">
+        <video class="video-background" autoplay loop muted playsinline>
+            <source src="assets/lions_bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="bg-glow-circle-1"></div>
+        <div class="bg-glow-circle-2"></div>
+
+        <div class="hero-content">
+            <div class="sub-tag">2026 SAMSUNG LIONS OFFICIAL SLOGAN</div>
+            <h1 class="slogan-title">
+                <span class="text-blue">WIN</span> 
+                <span class="text-white">OR</span> 
+                <span class="text-glow">WOW</span>
+            </h1>
+            <p class="slogan-desc">승리를 향한 거침없는 질주, 팬들을 전율케 할 단 하나의 명승부.<br>푸른 피의 사자들이 써 내려갈 위대한 전설을 지금 목격하세요.</p>
+        </div>
+    </main>
+
+    <!-- [매치 센터 미니 대시보드] -->
+    <section class="match-center-section" style="border-top: none;">
+        <div class="section-container">
+            <div class="match-grid">
+                <!-- 최근 경기 카드 -->
+                <div class="match-card live-result">
+                    <span class="match-status live">RECENT MATCH</span>
+                    <div class="score-display">
+                        <div class="team home">
+                            <span class="team-name">SAMSUNG</span>
+                            <span class="team-score win">8</span>
+                        </div>
+                        <div class="vs-divider text-neon">VS</div>
+                        <div class="team away">
+                            <span class="team-score">3</span>
+                            <span class="team-name">KIA</span>
+                        </div>
+                    </div>
+                    <div class="match-meta">5.17 대구 라이온즈 파크 | 승리투수: 원태인 (6승) | <a href="scoreboard.html" style="color: var(--lions-cyan); font-weight: bold; text-decoration: underline;">상세 전광판 보기</a></div>
+                </div>
+                
+                <!-- 다음 경기 카드 (승부 예측 위젯 연동) -->
+                <div class="match-card">
+                    <span class="match-status">UPCOMING MATCH</span>
+                    <div class="score-display">
+                        <div class="team home">
+                            <span class="team-name">SAMSUNG</span>
+                        </div>
+                        <div class="vs-divider text-neon">D-1</div>
+                        <div class="team away">
+                            <span class="team-name">LG</span>
+                        </div>
+                    </div>
+                    <div class="match-meta">5.29 18:30 잠실 야구장 | 선발투수: 코너</div>
+                    
+                    <!-- 승부예측 영역 -->
+                    <div class="predictor-zone">
+                        <div class="predictor-title">⚡ 다음 경기 승리 예측</div>
+                        <div class="predict-buttons" id="predict-buttons-group">
+                            <button class="predict-btn home-win" onclick="votePredict('home')">SAMSUNG 승리</button>
+                            <button class="predict-btn away-win" onclick="votePredict('away')">LG 승리</button>
+                        </div>
+                        <div class="predict-result" id="predict-result-group" style="display: none;">
+                            <div class="result-stats">
+                                <span class="result-percent home-percent">SAMSUNG 78%</span>
+                                <span class="result-percent away-percent">LG 22%</span>
+                            </div>
+                            <div class="result-bar-container">
+                                <div class="result-bar-fill home-bar" style="width: 0%;"></div>
+                                <div class="result-bar-fill away-bar" style="width: 0%;"></div>
+                            </div>
+                            <div class="predict-success-msg">✨ 예측 투표 완료!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [ABOUT LIONS: 구단 역사 타임라인] -->
+    <section class="history-section" id="about-history">
+        <div class="section-container">
+            <h2 class="section-title">ABOUT LIONS</h2>
+            <p class="section-subtitle">KBO 원년부터 시작된 푸른 피 사자들의 찬란하고 위대한 연대기</p>
+            
+            <div class="history-timeline-container">
+                <!-- 타임라인 중앙 세로축 라인 및 채워지는 게이지 -->
+                <div class="timeline-axis-line">
+                    <div class="timeline-axis-fill"></div>
+                </div>
+                
+                <!-- 타임라인 아이템 목록 -->
+                <div class="history-timeline-list">
+                    <!-- 1982 -->
+                    <div class="timeline-card-item scroll-reveal-item">
+                        <div class="timeline-node-dot">
+                            <span class="node-year-glow">1982</span>
+                        </div>
+                        <div class="timeline-card-content">
+                            <span class="timeline-card-badge">FOUNDING YEAR</span>
+                            <h4>삼성 라이온즈 창단</h4>
+                            <p>한국프로야구(KBO) 원년 구단으로 출범하여 푸른 피 사자들의 역사적인 포효와 한국 야구 대장정의 시작을 알렸습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 1985 -->
+                    <div class="timeline-card-item scroll-reveal-item">
+                        <div class="timeline-node-dot">
+                            <span class="node-year-glow">1985</span>
+                        </div>
+                        <div class="timeline-card-content">
+                            <span class="timeline-card-badge">INTEGRATED CHAMPION</span>
+                            <h4>전·후기 리그 통합 우승 달성</h4>
+                            <p>KBO 역사상 전무후무한 전·후기 리그 통합 우승이라는 전설적인 대기록을 작성하며 원년 최강팀의 위엄을 증명했습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2002 -->
+                    <div class="timeline-card-item scroll-reveal-item">
+                        <div class="timeline-node-dot">
+                            <span class="node-year-glow">2002</span>
+                        </div>
+                        <div class="timeline-card-content">
+                            <span class="timeline-card-badge">FIRST CHAMPION</span>
+                            <h4>창단 첫 한국시리즈 우승</h4>
+                            <p>한국시리즈 역사상 가장 극적인 백투백 홈런과 끝내기 홈런을 터뜨리며, 오랜 숙원이었던 명실상부한 KBO 챔피언 자리에 등극했습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2011 ~ 2014 -->
+                    <div class="timeline-card-item scroll-reveal-item">
+                        <div class="timeline-node-dot">
+                            <span class="node-year-glow">2011 ~ 2014</span>
+                        </div>
+                        <div class="timeline-card-content">
+                            <span class="timeline-card-badge">LIONS DYNASTY</span>
+                            <h4>사상 최초 4년 연속 통합 우승 (삼성 왕조)</h4>
+                            <p>KBO 리그 역사상 최초로 4년 연속 정규시즌 및 한국시리즈 통합 우승을 달성하며 그 누구도 범접할 수 없는 '삼성 왕조' 시대를 건설했습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2016 -->
+                    <div class="timeline-card-item scroll-reveal-item">
+                        <div class="timeline-node-dot">
+                            <span class="node-year-glow">2016</span>
+                        </div>
+                        <div class="timeline-card-content">
+                            <span class="timeline-card-badge">NEW ERA</span>
+                            <h4>대구 삼성 라이온즈 파크 개장</h4>
+                            <p>국내 최초의 팔각형 구조를 가진 메이저리그급 최신식 홈구장 '라팍'으로 이전하며 팬들에게 한 단계 더 높은 직관 경험과 새로운 시대의 막을 열었습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [복원: 야구 하이라이트 영상 섹션] -->
+    <section class="highlights-section">
+        <div class="section-container">
+            <h2 class="section-title">LATEST HIGHLIGHTS</h2>
+            <p class="section-subtitle">삼성 라이온즈의 뜨거웠던 명승부를 다시 확인하세요.</p>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="iframe-container">
+                        <iframe src="https://www.youtube.com/embed/ihzuRcgV7ZE" title="5/17 KIA vs 삼성" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="date-badge">2026.05.17</span>
+                        <h3>[KIA vs 삼성] 하이라이트</h3>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="iframe-container">
+                        <iframe src="https://www.youtube.com/embed/vbJDEmqnR-o" title="5/16 KIA vs 삼성" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="date-badge">2026.05.16</span>
+                        <h3>[KIA vs 삼성] 하이라이트</h3>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="iframe-container">
+                        <iframe src="https://www.youtube.com/embed/0TU--gWxdF4" title="5/15 KIA vs 삼성" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="date-badge">2026.05.15</span>
+                        <h3>[KIA vs 삼성] 하이라이트</h3>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="iframe-container">
+                        <iframe src="https://www.youtube.com/embed/JQ85nKRFgwg" title="5/14 삼성 vs LG" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="date-badge">2026.05.14</span>
+                        <h3>[삼성 vs LG] 하이라이트</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [엔터테인먼트 허브] -->
+    <section class="entertainment-section">
+        <div class="section-container">
+            <h2 class="section-title">LIONS ENTERTAINMENT</h2>
+            <p class="section-subtitle">응원가 리듬을 느끼고 Canvas 홈런 타격도 직접 시뮬레이션 하세요.</p>
+        </div>
+    </section>
+
+    <!-- Lions Sound Box (미니 응원 플레이어) -->
+    <section class="soundbox-section">
+        <div class="section-container">
+            <div class="soundbox-card">
+                <div class="soundbox-left">
+                    <span class="soundbox-tag">LIONS SOUND BOX</span>
+                    <h3>공식 응원가: 엘도라도 (El Dorado)</h3>
+                    <p>삼성 라이온즈의 심장, 전설의 응원가가 푸른 밤하늘에 다시 울려 퍼집니다. 아래 플레이 버튼을 눌러 비주얼 인터랙션을 경험해 보세요.</p>
+                    <div class="player-controls">
+                        <button class="play-btn" id="soundbox-play-trigger">
+                            <svg class="play-svg-icon" viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M8 5v14l11-7z" style="fill:#ffffff;" />
+                            </svg>
+                            <svg class="pause-svg-icon" viewBox="0 0 24 24" width="24" height="24" style="display:none;">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" style="fill:#ffffff;" />
+                            </svg>
+                        </button>
+                        <div class="track-info">
+                            <span class="track-title">엘도라도 (El Dorado) - 삼성 라이온즈 응원가</span>
+                            <div class="progress-bar-container" id="soundbox-progress-container">
+                                <div class="progress-bar-fill" id="soundbox-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="soundbox-right">
+                    <div class="visualizer-container" id="soundbox-visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- [푸터] -->
+    <footer>
+        <div class="section-container">
+            <div class="footer-flex">
+                <div class="footer-brand">
+                    <div class="footer-logo">SAMSUNG LIONS</div>
+                    <p>푸른 피의 사자들이 써 내려갈 위대한 기록, 팬들과 함께 전율하는 푸른 물결의 동반자입니다.</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="history.html">구단 소개</a></li>
+                        <li><a href="roster.html">선수 프로필</a></li>
+                        <li><a href="schedule.html">경기 일정</a></li>
+                        <li><a href="community.html">팬 커뮤니티</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SAMSUNG LIONS. All Rights Reserved. 본 페이지는 포트폴리오 데모 페이지로 기획되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- [상호작용 제어 통합 스크립트] -->
+    <script>
+        // 1. 승부 예측 기능 제어
+        function initPredictor() {
+            const voted = localStorage.getItem('samsung_vs_lg_predict');
+            if (voted) {
+                showPredictResult(voted);
+            }
+        }
+
+        function votePredict(team) {
+            localStorage.setItem('samsung_vs_lg_predict', team);
+            showPredictResult(team);
+        }
+
+        function showPredictResult(selectedTeam) {
+            const btnGroup = document.getElementById('predict-buttons-group');
+            const resultGroup = document.getElementById('predict-result-group');
+            
+            let homeVotes = 78;
+            let awayVotes = 22;
+            
+            if (selectedTeam === 'home') {
+                homeVotes += 1;
+            } else {
+                awayVotes += 1;
+            }
+            
+            const total = homeVotes + awayVotes;
+            const homePercent = Math.round((homeVotes / total) * 100);
+            const awayPercent = 100 - homePercent;
+            
+            btnGroup.style.display = 'none';
+            resultGroup.style.display = 'block';
+            
+            const homePercentEl = resultGroup.querySelector('.home-percent');
+            const awayPercentEl = resultGroup.querySelector('.away-percent');
+            const homeBarEl = resultGroup.querySelector('.home-bar');
+            const awayBarEl = resultGroup.querySelector('.away-bar');
+            
+            homePercentEl.textContent = `SAMSUNG ${homePercent}%`;
+            awayPercentEl.textContent = `LG ${awayPercent}%`;
+            
+            setTimeout(() => {
+                homeBarEl.style.width = homePercent + '%';
+                awayBarEl.style.width = awayPercent + '%';
+            }, 50);
+
+            const successEl = resultGroup.querySelector('.predict-success-msg');
+            const votedText = selectedTeam === 'home' ? 'SAMSUNG 승리' : 'LG 승리';
+            successEl.textContent = `✨ 예측 투표 완료! (선택: ${votedText})`;
+        }
+
+        initPredictor();
+
+        // 2. 응원가 실제 플레이어 제어
+        const playBtn = document.getElementById('soundbox-play-trigger');
+        const playIcon = playBtn.querySelector('.play-svg-icon');
+        const pauseIcon = playBtn.querySelector('.pause-svg-icon');
+        const progressFill = document.getElementById('soundbox-progress-fill');
+        const visualizer = document.getElementById('soundbox-visualizer');
+        
+        // 실제 오디오 객체 생성
+        const audio = new Audio('엘도라도.mp3');
+        
+        function updateProgress() {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = percent + '%';
+            }
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    visualizer.classList.add('playing');
+                }).catch(err => {
+                    console.error("오디오 재생 실패:", err);
+                });
+            } else {
+                audio.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+                visualizer.classList.remove('playing');
+            }
+        });
+
+        // 오디오 시간 업데이트 시 진행바 동기화
+        audio.addEventListener('timeupdate', updateProgress);
+
+        // 오디오 재생 완료 시 재생 상태 초기화
+        audio.addEventListener('ended', () => {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            visualizer.classList.remove('playing');
+            progressFill.style.width = '0%';
+        });
+
+        // 진행바 클릭 시 해당 위치로 재생 시점 이동
+        document.getElementById('soundbox-progress-container').addEventListener('click', (e) => {
+            const containerWidth = e.currentTarget.offsetWidth;
+            const clickX = e.offsetX;
+            const clickPercent = clickX / containerWidth;
+            if (audio.duration) {
+                audio.currentTime = clickPercent * audio.duration;
+                progressFill.style.width = (clickPercent * 100) + '%';
+            }
+        });
+
+
+    </script>
+    <script src="interactive.js"></script>
+</body>
+</html>
